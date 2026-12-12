@@ -1,9 +1,4 @@
 # MyConcert
-
-공식 버전 관리 기준: 기존 3차 QA 완료본(내부 표기 1.3.1)을 **1.0.0**, Git 태그 **1.0.0v**로 보관합니다. [버전 관리 기록](docs/VERSIONING.md)을 참고하세요.
-
-**현재 버전 1.3.0:** 화면별 XML을 `app/src/main/res/layout`로 분리했습니다. Kotlin은 데이터 연결·사용자 동작을 처리하고, 공통 UI·라이트/다크 색상·배경·간격은 리소스로 관리합니다. 공연 상세의 저장 안내 아래 12dp 간격을 추가하고 아티스트명 일치 안내박스를 제거했습니다. [화면 파일 안내](docs/XML_LAYOUTS.md), [수정·검증 기록](docs/QA_1.3.0.md), 설치 파일 `output/MyConcert-1.3.0-debug.apk`.
-
 저장소: [DimTaehyeon/MyConcert](https://github.com/DimTaehyeon/MyConcert) — **비공개**. 기존 Git 태그와 전체 변경 이력을 함께 관리합니다. [Figma](https://www.figma.com/design/D7NNqJrQzDyFViSuVjaCfX/MyConcert?node-id=2056-785)에는 기존 화면과 저장된 공연 상세 상태를 포함한 18개 화면이 있습니다. 이번 상세 변경도 편집 가능한 레이어로 반영했습니다.
 
 선호 타일의 사진 배경·이름 캡슐과 메모리 전용 사진 표시는 유지합니다. [타일 화면](docs/PHOTO_TILES.md), [사진 조회 구현](docs/ARTIST_PHOTOS.md).
