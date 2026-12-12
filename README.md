@@ -88,7 +88,3 @@ Copy-Item app/build/reports/verified-artists.json app/src/main/assets/verificati
 
 - 디자인: https://www.figma.com/design/D7NNqJrQzDyFViSuVjaCfX/MyConcert
 - 데이터: KOPIS(공연예술통합전산망), https://www.kopis.or.kr
-- 제공된 계획서·OpenAPI 개발가이드·공통코드 PDF를 기능 및 API 규격의 기준으로 사용했습니다.
-- Figma 원본 자산: `design/assets/`. SVG는 화면에서 동일하게 사용할 수 있도록 PNG로 변환했으며 임시 Figma 주소를 앱에서 호출하지 않습니다.
-
-아티스트를 추가하려면 `artists.json`에 ID, 표시 이름, 공식 검색 표기, 출처를 추가합니다. `members`의 각 항목은 한 사람이며, 같은 사람의 예명·실명은 `해원|오해원|HAEWON`처럼 구분합니다. 멤버 이름을 그룹의 `aliases`에 넣지 마세요. 새 표기는 실제 API 응답과 오탐 사례를 확인한 후 검증 상태에 반영합니다.
