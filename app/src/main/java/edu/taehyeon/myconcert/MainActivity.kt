@@ -452,7 +452,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
     private fun showConcerts(parent: LinearLayout, items: List<Concert>, past: Boolean) {
-        // Expanding this child list cannot insert cards after its metadata/refresh siblings.
+        // 목록 확장 시 같은 계층의 메타데이터나 새로고침 요소 뒤에 카드가 추가되는 현상 방지
         val list = mount(R.layout.view_concert_list, parent) as LinearLayout
         if (items.isEmpty()) {
             info(list, if (past) "이 기간에 확인된 이전 공연이 없어요.\n조회 기간을 넓혀 확인해 보세요." else "이 기간에 확인된 예정 공연이 없어요.\n새 일정이 KOPIS에 등록되면 조회할 수 있어요.")

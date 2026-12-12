@@ -37,7 +37,7 @@ class XmlLayoutRegressionTest {
     private fun detail(scenario: ActivityScenario<MainActivity>, stale: Boolean = true, concert: Concert = fixture()) {
         scenario.onActivity { activity ->
             val model = ViewModelProvider(activity)[MyConcertViewModel::class.java]
-            model.navigate(Route("search"), false) // Cancel any pending request before injecting a deterministic response.
+            model.navigate(Route("search"), false) // 고정된 테스트 응답 주입 전 진행 중인 요청 취소
             model.route.value = Route("detail", concert = concert)
             model.state.value = LoadState(detail = concert, staleDetail = stale)
         }

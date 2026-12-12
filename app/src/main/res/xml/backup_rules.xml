@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?><!--
-   Sample backup rules file; uncomment and customize as necessary.
-   See https://developer.android.com/guide/topics/data/autobackup
-   for details.
-   Note: This file is ignored for devices older than API 31
-   See https://developer.android.com/about/versions/12/backup-restore
+   백업 규칙 예시로, 필요한 항목의 주석 해제 후 수정
+   백업 관련 문서 https://developer.android.com/guide/topics/data/autobackup
+   세부 사항은 위 문서 참조
+   API 수준이 31 미만인 기기에서는 이 파일 무시
+   관련 문서 참조 https://developer.android.com/about/versions/12/backup-restore
 -->
 <full-backup-content>
     <exclude domain="file" path="kopis-cache/" />

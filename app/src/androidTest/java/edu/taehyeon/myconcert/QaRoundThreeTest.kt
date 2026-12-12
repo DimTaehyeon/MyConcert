@@ -31,7 +31,7 @@ class QaRoundThreeTest {
     }
     private fun all(v:View):List<View> = listOf(v)+if(v is ViewGroup) (0 until v.childCount).flatMap { all(v.getChildAt(it)) } else emptyList()
     private fun screenshot(name:String) {
-        Thread.sleep(3500) // Let checkbox transitions and transient toasts settle before visual review.
+        Thread.sleep(3500) // 화면 검토 전 체크박스 전환이 끝나고 토스트 메시지가 사라질 때까지 대기
         instrumentation.waitForIdleSync()
         val folder=File(context.getExternalFilesDir(null),"qa3").apply { mkdirs() }
         instrumentation.uiAutomation.takeScreenshot().let { bitmap ->
@@ -75,7 +75,7 @@ class QaRoundThreeTest {
                 val model=ViewModelProvider(activity)[MyConcertViewModel::class.java]
                 val artist=model.catalog.beginSearch("QA없는아티스트");id=artist.id
                 model.toggleFavorite(id);model.selectArtist(artist)
-                model.navigate(Route("search"),false) // cancel real request before injecting the empty fixture
+                model.navigate(Route("search"),false) // 빈 테스트 데이터 주입 전 실제 요청 취소
                 model.route.value=Route("artist",id)
                 model.state.value=LoadState(result=SearchResult(emptyList()))
             }

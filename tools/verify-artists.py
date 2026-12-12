@@ -1,6 +1,6 @@
-"""Read-only KOPIS survey. Never prints or stores the API credential in reports.
-Run from the project root: python tools/verify-artists.py
-Positive samples verify candidate queries, not future schedules or group identity.
+"""KOPIS 데이터를 읽기 전용으로 조회하며 API 인증 정보 출력 및 보고서 저장 금지
+프로젝트 루트에서 python tools/verify-artists.py 명령 실행
+조회 성공 표본으로는 후보 검색어의 유효성만 확인 가능하며 향후 공연 일정이나 그룹의 동일성은 보장 불가
 """
 import concurrent.futures, datetime, json, os, pathlib, re, time, threading, urllib.error
 import urllib.parse, urllib.request, xml.etree.ElementTree as ET
@@ -52,7 +52,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
         if len(results)%40==0:
             print(f'Surveyed {len(results)}/{len(jobs)} queries', flush=True)
 
-# Fetch detail for deduplicated samples to make the group/member issue reviewable.
+# 그룹과 멤버의 구분 문제를 검토하기 위해 중복을 제거한 표본의 상세 정보 조회
 unique = {r['mt20id']:r for s in results for r in s.get('samples',[]) if r.get('mt20id')}
 details=[]
 def detail(item):

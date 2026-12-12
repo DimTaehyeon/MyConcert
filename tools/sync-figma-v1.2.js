@@ -1,4 +1,4 @@
-// Executed with the Figma Plugin API against the user's existing MyConcert file.
+// Figma 플러그인 API를 사용하여 사용자의 기존 MyConcert 파일에서 실행
 const createdNodeIds=[], mutatedNodeIds=[], links=[];
 const track=n=>{createdNodeIds.push(n.id);return n;};
 const trackTree=n=>{track(n);if('findAll' in n)n.findAll(()=>true).forEach(track);return n;};
@@ -23,7 +23,7 @@ const round=(n,r)=>{n.cornerRadius=r;if(spaces[r])n.setBoundVariable('cornerRadi
 const stroke=(n,k='line')=>{n.strokes=[paint(k)];n.strokeWeight=1;};
 const kit=track(figma.createFrame());kit.name='MyConcert · Android 1.2 · Components';kit.x=3400;kit.y=0;kit.resize(520,2200);kit.fills=[];kit.clipsContent=false;
 const assets={};for(const [name,id] of Object.entries({moon:'6:2',search:'3:77',back:'6:995',close:'2003:298',next:'2003:307',calendar:'2003:316',map:'2011:35',logo:'1:3'})){const source=await figma.getNodeByIdAsync(id);const copy=trackTree(source.clone());kit.appendChild(copy);copy.name='Asset/'+name;copy.x=400;copy.y=1400+Object.keys(assets).length*30;assets[name]=copy;}
-// Keep the editable map source in the kit, away from the updated regional screen.
+// 편집 가능한 지도 원본은 갱신한 지역 화면과 분리하여 키트에 보관
 assets.map.x=280;assets.map.y=1750;assets.logo.x=0;assets.logo.y=1850;
 const materialSet=await figma.importComponentSetByKeyAsync('c94bd76a8dbf75d7885f3015ad8474d898fca25b');
 const material=materialSet.defaultVariant;

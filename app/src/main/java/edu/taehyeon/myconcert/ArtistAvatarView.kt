@@ -17,7 +17,7 @@ import android.widget.TextView
 import androidx.core.widget.TextViewCompat
 import edu.taehyeon.myconcert.data.Artist
 
-/** XML owns the image layers; this view handles binding and memory-only photo loading. */
+/** 이미지 레이어는 XML에서 정의하고 데이터 바인딩과 메모리 기반 사진 로딩은 이 뷰에서 처리 */
 class ArtistAvatarView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : FrameLayout(context, attrs) {
     var artist: Artist? = null
         private set
@@ -62,7 +62,7 @@ class ArtistAvatarView @JvmOverloads constructor(context: Context, attrs: Attrib
     }
     internal fun showPhoto(bitmap:Bitmap) {
         if(tileBackground) {
-            // A soft cover behind the full image fills gaps without cropping group members.
+            // 단체 사진의 인물이 잘리지 않도록 사진 전체를 표시하고 흐릿한 배경 이미지로 여백 채우기
             val ratio=24f/maxOf(bitmap.width,bitmap.height)
             val soft=Bitmap.createScaledBitmap(bitmap,(bitmap.width*ratio).toInt().coerceAtLeast(1),(bitmap.height*ratio).toInt().coerceAtLeast(1),true)
             backdrop.setImageDrawable(BitmapDrawable(resources,soft).apply { isFilterBitmap=true })

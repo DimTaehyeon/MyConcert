@@ -11,7 +11,7 @@ import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Run with upgradePhase=seed on 1.2.1, install -r 1.3.0, then run upgradePhase=verify. */
+/** 1.2.1에서 upgradePhase=seed 실행 후 install -r로 1.3.0 설치 및 upgradePhase=verify 실행 */
 @RunWith(AndroidJUnit4::class)
 class UpgradeStateTest {
     @Test fun savedUserDataSurvivesInstallingXmlVersion() {

@@ -7,7 +7,7 @@ import android.widget.FrameLayout
 import androidx.appcompat.content.res.AppCompatResources
 import edu.taehyeon.myconcert.data.*
 
-/** The bitmap, province pins and leader lines all share the same image transform. */
+/** 비트맵과 시도별 핀, 연결선에 동일한 이미지 변환 적용 */
 class RegionMapView @JvmOverloads constructor(context: Context, attrs: android.util.AttributeSet? = null) : FrameLayout(context, attrs) {
     private var selected = "11"
     private var dark = false

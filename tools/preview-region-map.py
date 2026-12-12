@@ -1,4 +1,4 @@
-"""Render the map's Kotlin layout coordinates for visual QA (not a device screenshot)."""
+"""실제 기기 화면 캡처 없이 시각적 검토를 위해 Kotlin에 정의된 지도 배치 좌표 렌더링"""
 import pathlib,re,collections
 from PIL import Image,ImageDraw,ImageFont
 ROOT=pathlib.Path(__file__).resolve().parents[1]

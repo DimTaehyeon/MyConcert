@@ -1,4 +1,4 @@
-"""Check Naver knowledge-profile identity and remote image URLs; never save image bytes."""
+"""이미지 데이터를 저장하지 않고 네이버 인물 정보의 일치 여부와 원격 이미지 URL 확인"""
 import datetime
 import argparse
 import io

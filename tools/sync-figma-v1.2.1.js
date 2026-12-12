@@ -1,4 +1,4 @@
-// Native editable Figma update; injected PROFILE_ASSETS are discrete photo fills, never UI screenshots.
+// Figma에서 직접 편집할 수 있도록 PROFILE_ASSETS에 화면 캡처 대신 개별 사진을 채우기 이미지로 전달
 const createdNodeIds=[],mutatedNodeIds=[],removedNodeIds=[];
 const track=n=>{createdNodeIds.push(n.id);return n;};
 const mutate=n=>{mutatedNodeIds.push(n.id);return n;};
@@ -61,7 +61,7 @@ for(const frame of roots){frame.name=frame.name.replace(/^v1\.2 ·/,'v1.2.1 ·')
 }
 for(const id of ['2026:628','2026:1309']){const root=await figma.getNodeByIdAsync(id);const body=root.name==='Content'?root:root.findOne(n=>n.name==='Content');const toolbar=body?.children.find(n=>n.name==='Toolbar');if(toolbar){deleteAt(toolbar);sourceLink(body);mutate(body);}}
 const dark=await figma.getNodeByIdAsync('2026:702');const darkBody=dark.findOne(n=>n.name==='Content');sourceLink(darkBody);mutate(darkBody);
-// New direct-search states supplement existing positive-result custom-artist screens.
+// 기존 사용자 지정 아티스트 검색 결과 화면에 직접 검색 시의 상태별 화면 추가
 const original=await figma.getNodeByIdAsync('2026:623');const illit=trackTree(original.clone());figma.currentPage.appendChild(illit);illit.name='v1.2.1 · ILLIT 직접 추가 · 예정 공연 없음';illit.x=452;illit.y=4860;
 for(const t of illit.findAllWithCriteria({types:['TEXT']})){if(t.characters==='터치드'){t.characters='ILLIT';t.fontName={family:'Roboto',style:'Bold'};mutate(t);}}
 const ibody=illit.findOne(n=>n.name==='Content');const info=ibody.children.find(n=>n.name==='Artist profile');const photo=info.findAllWithCriteria({types:['INSTANCE']}).find(n=>n.mainComponent?.id==='2026:369');photo.fills=[{type:'IMAGE',imageHash:photos.illit.imageHash,scaleMode:'FIT'}];mutate(photo);

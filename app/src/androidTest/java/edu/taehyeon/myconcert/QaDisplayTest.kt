@@ -47,7 +47,7 @@ class QaDisplayTest {
                 tiles.filterIsInstance<ArtistTile>().flatMap(::all).filterIsInstance<TextView>().filter { it.visibility==View.VISIBLE && it.text.isNotBlank() }.forEach { text ->
                     assertEquals(text.text.length,text.layout.getLineEnd(text.lineCount-1))
                     assertTrue("${text.text} must fit inside its tile",text.layout.height<=text.height-text.paddingTop-text.paddingBottom)
-                    // getLineMax excludes trailing spaces that Android can place beyond the wrap boundary.
+                    // getLineMax 계산 시 Android가 줄바꿈 경계 밖에 배치할 수 있는 줄 끝 공백 제외
                     for(line in 0 until text.lineCount) assertTrue("${text.text} must fit horizontally",text.layout.getLineMax(line)<=text.width-text.paddingLeft-text.paddingRight+1)
                 }
             }

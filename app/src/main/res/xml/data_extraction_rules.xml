@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?><!--
-   Sample data extraction rules file; uncomment and customize as necessary.
-   See https://developer.android.com/about/versions/12/backup-restore#xml-changes
-   for details.
+   데이터 추출 규칙 예시로, 필요한 항목의 주석 해제 후 수정
+   데이터 추출 관련 문서 https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   세부 사항은 위 문서 참조
 -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="file" path="kopis-cache/" />
-        <!-- TODO: Use <include> and <exclude> to control what is backed up.
+        <!-- TODO: <include>와 <exclude>로 백업 대상 지정
         <include .../>
         <exclude .../>
         -->

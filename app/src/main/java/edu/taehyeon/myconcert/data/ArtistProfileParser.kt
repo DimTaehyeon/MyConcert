@@ -7,7 +7,7 @@ import java.net.URLEncoder
 
 data class ArtistProfilePhoto(val imageUrl:String,val sourceUrl:String,val matchedName:String)
 
-/** Extracts only an exact-name knowledge profile, never news/blog/related-person thumbnails. */
+/** 이름이 정확히 일치하는 인물 프로필만 추출하고 뉴스, 블로그, 관련 인물의 썸네일은 제외 */
 object ArtistProfileParser {
     fun displayImageUrl(value:String)=Regex("([?&])size=[^&]*").replace(value) { "${it.groupValues[1]}size=512" }
     fun searchUrl(artist:Artist,overview:Boolean=false)= "https://search.naver.com/search.naver?query="+

@@ -54,7 +54,7 @@ class ArtistTile(context: Context, val artist: Artist, selected: Boolean, onTogg
     }
 }
 
-/** Reflows without fixed tile heights, so large fonts and long artist names remain readable. */
+/** 큰 글꼴과 긴 아티스트 이름도 읽기 쉽도록 내용에 맞춰 타일 높이 조정 */
 class ArtistTileGrid @JvmOverloads constructor(context:Context, attrs:android.util.AttributeSet?=null) : ViewGroup(context, attrs) {
     var columns=1
         private set

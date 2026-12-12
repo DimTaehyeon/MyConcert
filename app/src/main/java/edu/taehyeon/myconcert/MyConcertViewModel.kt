@@ -154,7 +154,7 @@ class MyConcertViewModel(application: Application) : AndroidViewModel(applicatio
                     } }
                 }
             } catch (_: InterruptedException) {
-                // A newer route owns the screen; canceled responses are never rendered.
+                // 새 경로로 전환한 후 취소된 요청의 응답은 화면 표시 대상에서 제외
             } catch (e: Exception) {
                 handler.post { if (generation == token) state.value = LoadState(error = e.message ?: "정보를 불러오지 못했어요.") }
             }

@@ -60,7 +60,7 @@ class QaAdditionalTest {
         }
     }
     @Test fun cachedSearchShowsOriginalSavedTimeAndSource() {
-        // Seed one unique cache entry, so this test never needs an external API request.
+        // 외부 API 호출을 피하기 위해 테스트 전용 캐시 항목 사전 저장
         val artist=Artist("qa-cache","QA캐시진단전용","","QA","직접 검색",listOf("QA캐시진단전용"))
         val day=LocalDate.of(2026,11,11)
         val params=mapOf("stdate" to "20261111","eddate" to "20261111","shprfnm" to artist.name,"cpage" to "1","rows" to "100")
@@ -68,7 +68,7 @@ class QaAdditionalTest {
         val hash=MessageDigest.getInstance("SHA-256").digest("pblprfr?$query".toByteArray()).joinToString("") { "%02x".format(it) }
         val file=File(File(context.filesDir,"kopis-cache").apply { mkdirs() },"$hash.xml")
         file.writeText("<dbs/>");assertTrue(file.setLastModified(System.currentTimeMillis()-600_000))
-        val savedAt=file.lastModified() // Older Android filesystems may store whole seconds.
+        val savedAt=file.lastModified() // 구형 Android 파일 시스템에서는 수정 시각이 초 단위로 저장될 가능성
         val repo=KopisRepository(context)
         try {
             val result=repo.search(listOf(artist),day,day)

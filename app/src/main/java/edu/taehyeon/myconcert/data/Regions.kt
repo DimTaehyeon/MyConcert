@@ -3,7 +3,7 @@ package edu.taehyeon.myconcert.data
 data class Region(val name: String, val code: String, val mapX: Float, val mapY: Float,
                   val labelX: Float, val labelY: Float)
 
-/** Anchors are normalized within the original map image, not the surrounding view. */
+/** 원본 지도 이미지 크기에 따라 기준점 좌표 정규화 */
 object Regions {
     const val BOARD_WIDTH = 400f
     const val BOARD_HEIGHT = 500f
@@ -27,7 +27,7 @@ object Regions {
         Region("제주", "50", .1235f,.9645f,82f,470f)
     )
     fun byCode(code: String) = all.find { it.code == code }
-    // 29 and 46 stay stable as browsing areas; KOPIS migrated both to 12 in July 2026.
+    // 2026년 7월 KOPIS의 지역 코드 통합(29·46 → 12) 이후에도 앱에서는 두 탐색 지역 유지
     fun apiCodes(code: String): List<String> = when(code) {
         "29", "46" -> listOf(code,"12")
         else -> listOf(code)
@@ -41,7 +41,7 @@ object Regions {
             if(Regex("^(동구|서구|남구|북구|광산구)(\\s|$)").containsMatchIn(tail)) return byCode("29")
             val counties="목포시|여수시|순천시|나주시|광양시|담양군|곡성군|구례군|고흥군|보성군|화순군|장흥군|강진군|해남군|영암군|무안군|함평군|영광군|장성군|완도군|진도군|신안군"
             if(Regex("^($counties)(\\s|$)").containsMatchIn(tail)) return byCode("46")
-            // adminArea alone is insufficient to choose one of the two browsing areas.
+            // adminArea 값만으로는 두 탐색 지역 구분 불가
             return null
         }
         val aliases = listOf("서울" to "11", "경기도" to "41", "인천" to "28", "강원" to "51",

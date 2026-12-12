@@ -17,7 +17,7 @@ import edu.taehyeon.myconcert.data.Regions
 import java.util.Locale
 import java.util.concurrent.Executors
 
-/** Foreground one-shot location. Coordinates are neither stored nor sent to KOPIS. */
+/** 포그라운드에서 위치를 한 번만 조회하고 좌표 저장 및 KOPIS 전송 생략 */
 class RegionLocator(context: Context) {
     private val app=context.applicationContext
     private val manager=app.getSystemService(Context.LOCATION_SERVICE) as LocationManager

@@ -13,7 +13,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
 
-/** Opt in with -e liveKopis true; the regular regression suite remains deterministic. */
+/** 기본 회귀 테스트의 일관성 유지를 위해 -e liveKopis true 지정 시에만 실제 API 호출 */
 @RunWith(AndroidJUnit4::class)
 class KopisLiveSmokeTest {
     @Test fun directSearchConfirmsAndPersistsActualKopisResults() {

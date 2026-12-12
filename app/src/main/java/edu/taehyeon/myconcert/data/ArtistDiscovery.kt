@@ -2,7 +2,7 @@ package edu.taehyeon.myconcert.data
 
 import java.security.MessageDigest
 
-/** A lookup confirms a query, never the identity of every person in the cast. */
+/** 조회 결과로 검색어의 유효성만 확인 가능하며 개별 출연자의 신원은 확인 불가 */
 object ArtistDiscovery {
     fun validateName(input: String): String {
         val name=input.trim().replace(Regex("\\s+")," ")
@@ -16,8 +16,8 @@ object ArtistDiscovery {
     fun observedAliases(query: String, concerts: List<Concert>): List<String> {
         val result=linkedSetOf(validateName(query))
         concerts.forEach { concert ->
-            // Only a cast identity that explicitly pairs two names can establish a bilingual alias.
-            // Never learn a list of individual group members, tour names or venue names as group aliases.
+            // 출연자 정보에서 두 언어의 이름이 동일 인물의 이름으로 명시된 경우에만 별칭으로 등록
+            // 개별 멤버의 이름 목록, 투어명, 공연장명은 그룹 별칭에서 제외
             concert.cast.split(Regex("[,;\\n/]")).map(String::trim).forEach { identity ->
                 if(ArtistMatcher.normalize(identity)==ArtistMatcher.normalize(query)) result+=identity
                 val pair=Regex("^([^()（）]{1,60})\\s*[（(]([^()（）]{1,60})[）)]$").matchEntire(identity)

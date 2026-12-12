@@ -1,4 +1,4 @@
-"""Compare regional and unfiltered KOPIS requests. Never records the API key."""
+"""KOPIS의 지역별 요청과 지역 필터가 없는 요청 비교 및 API 키 기록 방지"""
 import datetime, json, pathlib, time, urllib.parse, urllib.request, urllib.error
 import xml.etree.ElementTree as ET
 

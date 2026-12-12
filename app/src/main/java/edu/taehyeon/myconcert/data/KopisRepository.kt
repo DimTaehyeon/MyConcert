@@ -129,7 +129,7 @@ class KopisRepository(context: Context,private val openConnection:(URL)->HttpURL
                 region?.let { base["signgucode"] = it }
                 artists.flatMap { it.queries }.distinct().forEach { query ->
                     jobs += { lists(base + ("shprfnm" to query), session, force).forEach { candidate ->
-                        // Drop substring collisions before spending a detail request on LIVE / PREMIUM.
+                        // 상세 정보 요청 전 LIVE, PREMIUM 등의 일부 문자열만 일치하는 후보 제외
                         if (artists.any { a -> (a.aliases + a.tours).any { ArtistMatcher.containsIdentity(candidate.title,it) } })
                             candidates[candidate.id] = candidate
                     } }
@@ -190,7 +190,7 @@ class KopisRepository(context: Context,private val openConnection:(URL)->HttpURL
             }
         }
         val filtered = matching.filter { !it.end.isBefore(from) && !it.start.isAfter(to) }
-        // Bound persistent raw response cache without deleting user settings.
+        // 사용자 설정을 유지하면서 디스크에 저장하는 원본 응답 캐시의 크기 제한
         directory.listFiles()?.sortedByDescending { it.lastModified() }?.drop(2500)?.forEach { it.delete() }
         return SearchResult(filtered.distinctBy { it.id }, uncertain, session.warnings.sorted(), session.cached, session.oldest)
     }

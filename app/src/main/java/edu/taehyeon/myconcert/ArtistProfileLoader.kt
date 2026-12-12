@@ -14,7 +14,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
 
-/** Remote photos and resolved profile metadata live in RAM only; no file or HTTP disk cache. */
+/** 원격 사진과 프로필 메타데이터는 메모리에만 보관하고 파일 캐시와 HTTP 디스크 캐시는 사용하지 않음 */
 object ArtistProfileLoader {
     private val executor=Executors.newFixedThreadPool(3)
     private val main=Handler(Looper.getMainLooper())
@@ -66,7 +66,7 @@ object ArtistProfileLoader {
     }
 
     private fun find(artist:Artist):ArtistProfilePhoto?=runCatching {
-        // The overview carries a musician role even when the profile tab omits debut/album fields.
+        // 프로필 탭에 데뷔 및 앨범 정보가 없어도 개요에서 음악가 여부 확인 가능
         for(overview in listOf(false,true)) {
             val source=ArtistProfileParser.searchUrl(artist,overview)
             val found=runCatching { ArtistProfileParser.parse(fetch(source,4*1024*1024).toString(Charsets.UTF_8),artist,source) }.getOrNull()
