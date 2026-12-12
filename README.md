@@ -1,9 +1,6 @@
 # MyConcert
-저장소: [DimTaehyeon/MyConcert](https://github.com/DimTaehyeon/MyConcert) — **비공개**. 기존 Git 태그와 전체 변경 이력을 함께 관리합니다. [Figma](https://www.figma.com/design/D7NNqJrQzDyFViSuVjaCfX/MyConcert?node-id=2056-785)에는 기존 화면과 저장된 공연 상세 상태를 포함한 18개 화면이 있습니다. 이번 상세 변경도 편집 가능한 레이어로 반영했습니다.
 
-선호 타일의 사진 배경·이름 캡슐과 메모리 전용 사진 표시는 유지합니다. [타일 화면](docs/PHOTO_TILES.md), [사진 조회 구현](docs/ARTIST_PHOTOS.md).
-
-좋아하는 아티스트의 예정 공연과 이전 공연을 KOPIS에서 모아보는 Android 앱입니다. 제공된 Figma 시안의 흰 배경, 둥근 카드와 원본 로고·아이콘을 반영하고 아티스트 사진 타일을 추가했습니다. Kotlin과 XML 기반 Android Views를 사용합니다.
+좋아하는 아티스트의 예정 공연과 이전 공연을 KOPIS에서 모아보는 Android 앱입니다. Kotlin과 XML 기반 Android Views를 사용합니다.
 
 ## 실행
 
